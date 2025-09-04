@@ -1,0 +1,2293 @@
+/* Hotel Chatbot Client - Interface Moderne et Professionnelle - Version 2.9 - SANS BORDURES BLEUES */
+
+/* CORRECTION CENTRAGE AVATAR - PRIORITÉ MAXIMALE */
+/* Avatar dans le widget principal du chatbot - Plus grand - SANS BORDURE BLEUE */
+.chatbot-floating-btn .avatar-container img,
+.chatbot-floating-btn .avatar-container svg,
+.chatbot-floating-btn .avatar-image,
+.welcome-message .avatar {
+    width: 65px !important;
+    height: 65px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    margin: 0 auto !important;
+    display: block !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Assistant message bubble text color (ensure dark text on light background) */
+.message:not(.user) .message-content,
+.message:not(.user) .message-content .message-text,
+.message:not(.user) .message-content p,
+.message:not(.user) .message-content span,
+.message:not(.user) .message-content a {
+    color: #1f2937;
+}
+
+/* User message bubble text color (force white on colored background) - MAXIMUM SPECIFICITY */
+html body .chatbot-container .chat-messages .message.user .message-content,
+html body .chatbot-container .chat-messages .message.user .message-content .message-text,
+html body .chatbot-container .chat-messages .message.user .message-content p,
+html body .chatbot-container .chat-messages .message.user .message-content span,
+html body .chatbot-container .chat-messages .message.user .message-content a,
+html body .chatbot-container .chat-messages .message.user .message-content div,
+html body .chatbot-container .chat-messages .message.user .message-content h1,
+html body .chatbot-container .chat-messages .message.user .message-content h2,
+html body .chatbot-container .chat-messages .message.user .message-content h3,
+html body .chatbot-container .chat-messages .message.user .message-content h4,
+html body .chatbot-container .chat-messages .message.user .message-content h5,
+html body .chatbot-container .chat-messages .message.user .message-content h6,
+html body .chatbot-container .chat-messages .message.user .message-content *,
+html body .chatbot-container .chat-messages .message.user-message .message-content,
+html body .chatbot-container .chat-messages .message.user-message .message-content .message-text,
+html body .chatbot-container .chat-messages .message.user-message .message-content p,
+html body .chatbot-container .chat-messages .message.user-message .message-content span,
+html body .chatbot-container .chat-messages .message.user-message .message-content a,
+html body .chatbot-container .chat-messages .message.user-message .message-content div,
+html body .chatbot-container .chat-messages .message.user-message .message-content *,
+.message.user .message-content,
+.message.user .message-content .message-text,
+.message.user .message-content p,
+.message.user .message-content span,
+.message.user .message-content a,
+.message.user .message-content div,
+.message.user .message-content h1,
+.message.user .message-content h2,
+.message.user .message-content h3,
+.message.user .message-content h4,
+.message.user .message-content h5,
+.message.user .message-content h6,
+.message.user .message-content *,
+.message.user-message .message-content,
+.message.user-message .message-content .message-text,
+.message.user-message .message-content p,
+.message.user-message .message-content span,
+.message.user-message .message-content a,
+.message.user-message .message-content div,
+.message.user-message .message-content * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* RÈGLE SPÉCIALE POUR FORCER LE TEXTE BLANC - ULTRA SPÉCIFIQUE */
+html body div.chatbot-container div.chat-messages div.message.user div.message-content p.message-text,
+html body div.chatbot-container div.chat-messages div.message.user-message div.message-content p.message-text,
+html body div.chatbot-container div.chat-messages div.message.user div.message-content,
+html body div.chatbot-container div.chat-messages div.message.user-message div.message-content {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Avatar dans les bulles de messages - Taille moyenne */
+.message-avatar img,
+.message-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Suppression globale des bordures pour un design épuré - EXCEPTION POUR STATUS */
+.chatbot-container *:not(.status-line):not(.online-indicator),
+.chatbot-container *:not(.status-line):not(.online-indicator)::before,
+.chatbot-container *:not(.status-line):not(.online-indicator)::after {
+    border: none !important;
+    outline: none !important;
+    min-height: 0px;
+}
+
+/* FORCER L'AFFICHAGE DU STATUT - PRIORITÉ MAXIMALE */
+.status-line,
+.online-indicator,
+.status-text {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 999 !important;
+}
+
+.status-line {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin-top: 2px !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    min-height: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    position: relative !important;
+    z-index: 999 !important;
+}
+
+.online-indicator {
+    width: 8px !important;
+    height: 8px !important;
+    background: #10b981 !important;
+    border-radius: 50% !important;
+    border: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    flex-shrink: 0 !important;
+}
+
+.status-text {
+    font-size: 8px !important;
+    color: rgba(255, 255, 255, 1) !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    letter-spacing: 0.2px !important;
+}
+
+/* Suppression spécifique des bordures bleues sur l'avatar */
+.chatbot-floating-btn,
+.chatbot-floating-btn *,
+.chatbot-floating-btn svg,
+.chatbot-floating-btn circle,
+.chatbot-floating-btn path {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    stroke: none !important;
+    stroke-width: 0 !important;
+}
+
+/* Suppression de toutes les bordures sur les avatars */
+*[class*="avatar"],
+*[class*="Avatar"],
+svg[class*="avatar"],
+svg[class*="Avatar"] {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    stroke: none !important;
+    stroke-width: 0 !important;
+}
+
+/* Suppression complète des bordures sur tous les éléments du chatbot */
+.chatbot-floating-btn *,
+.chatbot-container *,
+svg,
+circle,
+path {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    stroke: none !important;
+    stroke-width: 0 !important;
+}
+
+/* Règle globale pour supprimer toutes les bordures de focus */
+*:focus,
+*:focus-visible,
+*:active {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Exception pour les éléments qui ont besoin de bordures fonctionnelles */
+.chatbot-container input[type="checkbox"],
+.chatbot-container input[type="radio"] {
+    border: 1px solid #d1d5db !important;
+}
+
+/* Exception spécifique pour les champs de saisie du formulaire */
+.chatbot-container .form-group input[type="text"],
+.chatbot-container .form-group input[type="email"],
+.chatbot-container .form-group input {
+    border: 2px solid #e5e7eb !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+.chatbot-container .form-group input:focus {
+    border: 2px solid #3b82f6 !important;
+    background: #ffffff !important;
+    outline: none !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Variables CSS pour cohérence */
+:root {
+    --primary-color: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --secondary-color: #6b7280;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --error-color: #ef4444;
+    --background-light: #f9fafb;
+    --background-white: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border-light: #e5e7eb;
+    --border-medium: #d1d5db;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* CACHE BUSTER - FORCER RECHARGEMENT CSS - Version: 2025-08-18-11-19 */
+.chatbot-container {
+    position: fixed;
+}
+
+/* Bouton flottant amélioré */
+.chatbot-floating-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    background: #ef4444 !important;
+    border-radius: 50% !important;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+    z-index: 10000;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none !important;
+    outline: none !important;
+    animation: none;
+    overflow: hidden !important;
+}
+
+.chatbot-floating-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: none !important;
+}
+
+.chatbot-floating-btn .avatar-container {
+    position: relative;
+    width: 70px !important;
+    height: 70px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ef4444 !important;
+    outline: none !important;
+}
+
+/* Remove any blue/green rings around the floating avatar */
+html body #chatbot-floating-btn .avatar-container,
+html body #chatbot-floating-btn .avatar-container::before,
+html body #chatbot-floating-btn .avatar-container::after,
+html body #chatbot-floating-btn .avatar-image,
+html body #chatbot-floating-btn svg,
+html body #chatbot-floating-btn svg circle,
+html body #chatbot-floating-btn svg path {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    stroke: none !important;
+    stroke-width: 0 !important;
+    border-image: none !important;
+    filter: none !important;
+}
+
+html body #chatbot-floating-btn [class*="ring"],
+html body #chatbot-floating-btn .ring,
+html body #chatbot-floating-btn .ring-1,
+html body #chatbot-floating-btn .ring-2,
+html body #chatbot-floating-btn .ring-4 {
+    box-shadow: none !important;
+    outline: none !important;
+    border: none !important;
+}
+/* Also neutralize any pseudo-element decorations on the floating button itself */
+html body #chatbot-floating-btn,
+html body #chatbot-floating-btn::before,
+html body #chatbot-floating-btn::after {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    filter: none !important;
+}
+
+.chatbot-floating-btn .avatar-image {
+    width: 65px !important;
+    height: 65px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    position: relative !important;
+    z-index: 2 !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    z-index: 10;
+}
+
+.status-indicator.online {
+    background: #10b981;
+    animation: none;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    display: none !important;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { box-shadow: none; }
+    50% { box-shadow: none; }
+}
+
+@keyframes pulse-status {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes pulse-online {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8), 0 0 10px rgba(16, 185, 129, 0.6);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.2), 0 0 15px rgba(16, 185, 129, 0.4);
+        transform: scale(1.1);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0), 0 0 10px rgba(16, 185, 129, 0.6);
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Container principal - Hauteur optimisée pour afficher header et footer */
+.chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 380px;
+    max-height: calc(100vh - 50px);
+    height: 640px;
+    background: var(--background-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    animation: slideInUp 0.3s ease-out;
+}
+
+.chatbot-container.visible {
+    display: flex;
+}
+
+/* Header amélioré */
+.chatbot-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--background-white);
+    padding: 8px 10px 10px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: visible;
+    min-height: 68px;
+}
+
+/* Ensure logo sits to the LEFT of the title in header */
+html body .chatbot-header .logo-title-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important; /* spacing handled by logo margin to avoid double space */
+    flex-wrap: nowrap !important;
+}
+
+html body .chatbot-header .hotel-chatbot-logo {
+    display: inline-block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 4px 0 0 !important; /* spacing similar to screenshot */
+    object-fit: contain !important;
+    vertical-align: middle !important;
+    flex-shrink: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html body .chatbot-header .hotel-name {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+    text-align: left !important;
+}
+
+/* Fallback: if .logo-title-row is missing and img + span are direct children of .hotel-branding,
+   force them to be on the same row, and move .status-line to the next row */
+html body .chatbot-header .hotel-branding {
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+html body .chatbot-header .hotel-branding > img.hotel-chatbot-logo,
+html body .chatbot-header .hotel-branding > .hotel-name {
+    order: 0 !important;
+    flex: 0 0 auto !important;
+    margin-right: 8px !important;
+}
+html body .chatbot-header .hotel-branding > .status-line {
+    order: 1 !important;
+    flex: 1 0 100% !important;
+}
+
+/* Prevent items from stretching or being centered by external styles */
+html body .chatbot-header .logo-title-row > .hotel-chatbot-logo { order: 0 !important; flex: 0 0 auto !important; }
+html body .chatbot-header .logo-title-row > .hotel-name { order: 1 !important; flex: 0 0 auto !important; }
+
+/* Header layout baseline */
+html body .chatbot-header {
+    position: relative !important;
+    min-height: 66px !important; /* enough space for logo + title + status */
+    padding-top: 6px !important;
+    padding-bottom: 8px !important;
+}
+html body .chatbot-header .header-left {
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Center the branding (logo + title) horizontally in the header */
+html body .chatbot-header .hotel-branding {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+    top: auto !important; /* allow natural vertical flow */
+    z-index: 1 !important; /* keep below header actions */
+    pointer-events: auto !important; /* allow normal interactions */
+    flex: 0 0 auto !important; /* do not stretch across header */
+    width: auto !important; /* keep compact width */
+}
+
+/* Status line spacing under the title */
+html body .chatbot-header .hotel-branding .status-line {
+    margin-top: 2px !important;
+}
+
+/* Additional hardening: prevent any stacking due to display or widths */
+html body .chatbot-header .hotel-branding .logo-title-row > img,
+html body .chatbot-header .hotel-branding .logo-title-row > .hotel-chatbot-logo,
+html body .chatbot-header .hotel-branding .logo-title-row > span,
+html body .chatbot-header .hotel-branding .logo-title-row > * {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+/* Ensure title remains inline next to logo and aligned left */
+html body .chatbot-header .hotel-branding .logo-title-row .hotel-name,
+html body .chatbot-header .hotel-branding .logo-title-row span.hotel-name {
+    display: inline-block !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+/* ULTRA-SPECIFIC OVERRIDES: ensure logo + title are left-aligned in the header */
+html body #chatbot-container .chatbot-header .header-left #chatbot-header-branding {
+    text-align: left !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+}
+html body #chatbot-container .chatbot-header .header-left #chatbot-header-branding .logo-title-row {
+    justify-content: flex-start !important;
+    align-items: center !important;
+    margin-left: 0 !important;
+}
+
+/* Prevent status from being too close to the left rounded corner; align under title */
+html body #chatbot-container .chatbot-header .header-left #chatbot-header-branding .status-line {
+    display: flex !important; /* override any block forcing */
+    align-items: center !important;
+    gap: 6px !important;
+    padding-left: 0 !important;
+}
+html body .chatbot-header .hotel-branding .logo-title-row {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    flex: 0 0 auto !important; /* stay on the first row */
+    white-space: nowrap !important; /* keep logo + title on same line */
+    flex-wrap: nowrap !important; /* prevent internal wrap */
+}
+
+/* If logo and title are direct children (no wrapper), keep them on first row */
+html body .chatbot-header .hotel-branding > img,
+html body .chatbot-header .hotel-branding > .hotel-chatbot-logo,
+html body .chatbot-header .hotel-branding > .hotel-name,
+html body .chatbot-header .hotel-branding > span.hotel-name {
+    flex: 0 0 auto !important;
+}
+
+/* Ensure direct children inside the logo-title row do not break line and are vertically centered */
+html body .chatbot-header .hotel-branding .logo-title-row > * {
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+/* Explicitly make the title inline and non-wrapping next to the logo */
+html body .chatbot-header .hotel-branding .logo-title-row .hotel-name,
+html body .chatbot-header .hotel-branding .logo-title-row span.hotel-name {
+    display: inline-flex !important;
+    white-space: nowrap !important;
+}
+
+/* Fix logo vertical alignment */
+html body .chatbot-header .hotel-branding .logo-title-row img,
+html body .chatbot-header .hotel-branding .logo-title-row .hotel-chatbot-logo {
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+/* Status on the same row, after title - centré */
+html body .chatbot-header .hotel-branding .status-line {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    margin-left: 0 !important;
+    width: auto !important;
+}
+
+/* Shift only the inner content slightly to the right, not the line box */
+html body .chatbot-header .hotel-branding .status-line .status-inner {
+    display: contents;
+    align-items: center !important;
+    gap: 6px !important;
+    padding-left: 0 !important;
+    margin-left: calc(24px + 100px) !important; /* align under logo + title */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: flex-start;
+}
+
+.header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hotel-branding {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    width: 100%;
+}
+
+.hotel-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--background-white);
+    order: 2 !important;
+    flex-shrink: 0;
+}
+
+/* Force white title color in header with high specificity */
+html body .chatbot-container .chatbot-header .hotel-name {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.assistant-role {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+}
+
+.status-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    flex-shrink: 0;
+}
+
+.status-dot.online {
+    background: #10b981 !important;
+    animation: pulse-status 2s infinite;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+.response-time {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    display: block;
+    visibility: visible;
+}
+
+/* Styles pour la ligne de statut dans l'en-tête - Spécificité maximale */
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .branding-text .status-line {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-top: 2px !important;
+    padding: 0 !important; /* aligné à gauche sous logo + titre */
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 7px !important;
+    font-weight: 500 !important;
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    min-height: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    z-index: 999 !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.3px !important;
+}
+
+/* ÉCRASER TOUT INDICATEUR FORCÉ (même inline) POUR SUPPRIMER LA PILULE */
+.chatbot-header .forced-status-indicator {
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    width: auto !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.chatbot-header .forced-status-indicator > *:first-child {
+    /* le point vert */
+    border: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .branding-text .status-line .online-indicator {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 12px !important;
+    height: 12px !important;
+    background: #10b981 !important;
+    border-radius: 50% !important;
+    border: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 1000 !important;
+    min-width: 12px !important;
+    min-height: 12px !important;
+}
+
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .branding-text .status-line .status-text {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: white !important;
+    font-size: 7px !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.3px !important;
+    flex-shrink: 0 !important;
+    min-width: auto !important;
+}
+
+/* Force l'affichage même si les éléments sont cachés par d'autres règles */
+.chatbot-container .status-line,
+.chatbot-container .online-indicator,
+.chatbot-container .status-text {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Ajout automatique du statut via CSS pseudo-élément - SANS CADRE */
+.chatbot-container .branding-text::after {
+    content: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 4px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 7px !important;
+    font-weight: 600 !important;
+    color: white !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    min-height: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    z-index: 999 !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.3px !important;
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    position: relative;
+    z-index: 1001; /* above branding/status */
+}
+
+.end-conversation-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 15px;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--background-white);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 10px;
+    font-weight: 500;
+    width: 28px;
+    height: 24px;
+    justify-content: center;
+}
+
+/* Force white text and icons for the end conversation button */
+html body .chatbot-container .chatbot-header .end-conversation-btn,
+html body .chatbot-container .chatbot-header .end-conversation-btn *,
+html body .chatbot-container .chatbot-header .end-conversation-btn svg,
+html body .chatbot-container .chatbot-header .end-conversation-btn svg path,
+html body .chatbot-container .chatbot-header .end-conversation-btn svg circle {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+}
+
+.end-conversation-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: translateY(-1px);
+}
+
+.end-conversation-btn .btn-text {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--background-white);
+    cursor: pointer;
+    transition: var(--transition);
+    margin-bottom: 2px;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* Formulaire de consentement amélioré */
+.consent-form {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+.consent-content {
+    padding: 24px;
+}
+
+.welcome-message {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f7ff, #e0f2fe);
+    border-radius: var(--radius-md);
+}
+
+.welcome-message .avatar-container {
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 56px;
+    height: 56px;
+    border: none !important;
+    outline: none !important;
+}
+
+.welcome-message .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.message-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.message-content p {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.features-preview {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    background: var(--background-white);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.consent-section {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.privacy-notice {
+    background: #fef3c7;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.privacy-notice h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #92400e;
+}
+
+.privacy-notice p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #92400e;
+}
+
+.privacy-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: var(--transition);
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.form-group input:focus {
+    outline: none;
+    border: 2px solid #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.input-help {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.checkbox-group {
+    margin-bottom: 24px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+.checkbox-label:hover {
+    background: var(--background-light);
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-text {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.checkbox-text small {
+    display: block;
+    margin-top: 4px;
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.form-actions {
+    margin-bottom: 16px;
+}
+
+.start-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--background-white);
+    border: none;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.start-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.start-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.gdpr-footer {
+    text-align: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+}
+
+.gdpr-footer p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.gdpr-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Interface de chat améliorée */
+.chat-interface {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    max-height: none; /* allow full height within container */
+    min-height: 0; /* critical so footer remains visible and messages area scrolls */
+}
+
+.chat-messages {
+    flex: 1 1 auto;
+    min-height: 0; /* critical for flex scroll containers */
+    max-height: none;
+    overflow-y: auto;
+    padding: 16px;
+    background: #f8fafc;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: var(--border-medium);
+    border-radius: 3px;
+}
+
+/* Suggestions intelligentes - Mieux espacées */
+.smart-suggestions {
+    background: var(--background-white);
+    border-top: 1px solid var(--border-light);
+    padding: 8px 12px;
+    max-height: 50px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-shrink: 0;
+}
+
+.suggestions-header {
+    display: none; /* Masquer le header pour gagner de l'espace */
+}
+
+.priority-suggestions {
+    display: none; /* Masquer les suggestions prioritaires pour simplifier */
+}
+
+.secondary-suggestions {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+}
+
+.suggestion-btn {
+    background: #ffffff; /* white inner pill */
+    border: 1px solid #e5e7eb; /* subtle border */
+    border-radius: 9999px; /* pill */
+    padding: 6px 16px; /* comfortable horizontal */
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    min-height: 34px;
+    height: 34px; /* compact pill */
+    justify-content: flex-start;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    color: #111827; /* dark text */
+}
+
+.suggestion-btn.priority {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 6px 16px;
+    min-height: 34px;
+    height: 34px;
+    border-radius: 9999px;
+}
+
+.suggestion-btn:hover {
+    background: #f3f4f6;
+    color: #111827 !important;
+    transform: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.suggestion-btn.priority:hover {
+    background: var(--background-light);
+    color: #111827 !important;
+}
+
+.suggestion-icon {
+    font-size: 14px; /* slightly larger emoji */
+    flex-shrink: 0;
+}
+
+.suggestion-text {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+/* Force black text for suggestions across states */
+.suggestion-btn,
+.suggestion-btn:focus,
+.suggestion-btn:active,
+.suggestion-btn:visited {
+    color: #111827 !important;
+    outline: none;
+}
+
+.suggestion-text {
+    color: #111827 !important;
+}
+
+/* Scrollbar pour les suggestions horizontales */
+.smart-suggestions::-webkit-scrollbar {
+    height: 4px;
+}
+
+.smart-suggestions::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.smart-suggestions::-webkit-scrollbar-thumb {
+    background: var(--border-medium);
+    border-radius: 2px;
+}
+
+/* Zone de saisie - Espacement amélioré */
+.chat-input-area {
+    background: var(--background-white);
+    padding: 12px 16px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--border-light);
+    position: relative;
+    z-index: 2;
+}
+
+html body .chatbot-container .chat-input-area {
+    height: 60px;
+}
+
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--background-light);
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 4px;
+    transition: var(--transition);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    min-height: 44px; /* ensure visible input area */
+}
+
+.input-container:focus-within {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.typing-indicator {
+    position: absolute;
+    left: 12px;
+    display: flex;
+    gap: 2px;
+}
+
+.typing-indicator span {
+    width: 4px;
+    height: 4px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+0%, 60%, 100% { transform: translateY(0); }
+100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== CAROUSEL DE SUGGESTIONS AVEC NAVIGATION ===== */
+
+/* Carousel de suggestions avec navigation */
+.suggestions-carousel {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-top: 15px;
+position: relative;
+}
+
+.suggestions-container {
+flex: 1;
+overflow: hidden;
+position: relative;
+}
+
+/* Suggestions secondaires avec défilement horizontal */
+.secondary-suggestions {
+display: flex;
+gap: 8px;
+transition: transform 0.3s ease;
+will-change: transform;
+flex-wrap: nowrap;
+}
+
+/* Boutons de navigation */
+.nav-arrow {
+background: var(--primary-color, #3b82f6);
+color: white;
+border: none;
+border-radius: 50%;
+width: 32px;
+height: 32px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: all 0.2s ease;
+flex-shrink: 0;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+z-index: 2;
+}
+
+.nav-arrow:hover {
+background: var(--primary-dark, #2563eb);
+transform: scale(1.1);
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-arrow:active {
+transform: scale(0.95);
+}
+
+.nav-arrow:disabled {
+background: #d1d5db;
+cursor: not-allowed;
+transform: none;
+box-shadow: none;
+opacity: 0.5;
+}
+
+.nav-arrow svg {
+width: 16px;
+height: 16px;
+}
+
+/* Styles pour les boutons de suggestions dans le carousel */
+.secondary-suggestions .suggestion-btn {
+flex-shrink: 0;
+min-width: 120px;
+white-space: nowrap;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 480px) {
+.suggestions-carousel {
+gap: 8px;
+}
+    
+.nav-arrow {
+width: 28px;
+height: 28px;
+}
+    
+.nav-arrow svg {
+width: 14px;
+height: 14px;
+}
+    
+.secondary-suggestions .suggestion-btn {
+min-width: 100px;
+font-size: 0.8rem;
+padding: 8px 12px;
+}
+}
+
+#chat-input {
+ flex: 1;
+ border: none;
+ background: transparent;
+ padding: 12px 16px;
+ font-size: 14px;
+ outline: none;
+ color: #111827 !important; /* force black text in input */
+}
+
+#chat-input::placeholder {
+    color: #6b7280; /* neutral gray for placeholder */
+}
+
+.send-btn {
+    background: var(--primary-color);
+    border: none;
+    color: var(--background-white);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.send-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+.input-help {
+    margin-top: 6px;
+    text-align: center;
+}
+
+.input-help small {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* Footer professionnel - Hauteur minimisée */
+.chatbot-footer {
+    background: var(--background-light);
+    padding: 4px 8px;
+    flex-shrink: 0;
+    position: static; /* revert to normal flow to avoid covering input area */
+    border-top: 1px solid var(--border-light);
+    min-height: 24px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 16px;
+}
+
+.powered-by {
+    font-size: 10px;
+    color: var(--text-secondary);
+    line-height: 1.2;
+}
+
+.footer-links {
+    display: flex;
+    gap: 8px;
+}
+
+.footer-link {
+    font-size: 10px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+}
+
+/* Messages de chat - Version claire et lisible */
+.message {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 14px;
+    animation: slideInUp 0.3s ease-out;
+    align-items: center;
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    margin: 0 auto;
+    display: grid; /* grid centering to override conflicting styles */
+    place-items: center;
+}
+
+/* Ensure any inner element (e.g., the colored circle with the initial) is perfectly centered */
+.message-avatar > * {
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+    text-indent: 0 !important;
+    line-height: normal !important;
+}
+
+/* Explicit centering for the initial character */
+.message-avatar .avatar-initial {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    letter-spacing: 0 !important;
+    transform: none !important;
+}
+
+/* Remove any accidental left offsets on descendants */
+.message-avatar *, .message-avatar .avatar-initial {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    text-indent: 0 !important;
+}
+
+.message-content {
+    background: #ECEFF5;
+    padding: 16px 20px;
+    border-radius: 18px;
+    max-width: 75%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    position: relative;
+}
+
+/* Bulle de message bot avec flèche */
+.message:not(.user) .message-content::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 16px;
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 8px solid #ECEFF5;
+}
+
+/* Bulle de message utilisateur - Visibilité améliorée */
+.message.user .message-content {
+    background: #A3A09A;
+    color: #ffffff;
+    border: 1px solid #A3A09A;
+    box-shadow: 0 3px 12px rgba(163, 160, 154, 0.3);
+    font-weight: 600;
+}
+
+/* High-specificity enforcement for user bubble */
+#chatbot-container .chat-messages .message.user .message-content {
+    background: #A3A09A !important;
+    color: #ffffff !important;
+    border: 1px solid #A3A09A !important;
+}
+
+/* Flèche pour message utilisateur */
+.message.user .message-content::before {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 16px;
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 8px solid #A3A09A;
+}
+
+/* High-specificity enforcement for user arrow */
+#chatbot-container .chat-messages .message.user .message-content::before {
+    border-left-color: #A3A09A !important;
+}
+
+/* Enforce assistant bubble color with high specificity */
+.chatbot-container .message.bot .message-content {
+    background: #F0F1F6 !important;
+    border-color: #E2E8F0 !important;
+}
+.chatbot-container .message.bot .message-content::before {
+    border-right-color: #F0F1F6 !important;
+}
+
+/* (Removed) generic non-user fallback to avoid catching user messages lacking class early */
+
+.message-text {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    font-weight: 400;
+    color: #1f2937;
+}
+
+.message.user .message-text {
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    font-size: 15px;
+}
+
+.message-time {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+.message.user .message-time {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* === ANIMATIONS POUR NOTIFICATIONS === */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.end-conversation-notification {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ========================================
+   STYLES POUR LE LOGO DU CHATBOT
+   ======================================== */
+
+/* Container principal du branding */
+.hotel-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-start;
+}
+
+/* FORCER L'AFFICHAGE LOGO + TITRE SUR LA MÊME LIGNE - PRIORITÉ MAXIMALE */
+html body .chatbot-container .chatbot-header .hotel-branding .logo-title-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    flex-wrap: nowrap !important;
+}
+
+/* Logo à gauche du titre - Style simplifié */
+.logo-title-row .hotel-chatbot-logo {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 8px 0 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    flex-shrink: 0 !important;
+    order: 1 !important;
+}
+
+/* Titre à droite du logo - Style simplifié */
+.logo-title-row .hotel-name {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    order: 2 !important;
+    line-height: 20px !important;
+}
+
+/* FORCER LE LAYOUT HORIZONTAL DIRECT DANS BRANDING-TEXT */
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .branding-text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+    width: 100% !important;
+}
+
+/* FORCER LE LOGO ET TITRE SUR LA MÊME LIGNE DANS LOGO-TITLE-ROW */
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .branding-text .logo-title-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-bottom: 4px !important;
+}
+
+/* SPÉCIFICITÉ MAXIMALE - FORCER LOGO À GAUCHE DU TITRE */
+html body div.chatbot-container div.chatbot-header div.header-left div.hotel-branding div.branding-text div.logo-title-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-bottom: 4px !important;
+    text-align: left !important;
+}
+
+/* FORCER LE LOGO À ÊTRE INLINE ET À GAUCHE DU TITRE */
+html body div.chatbot-container div.chatbot-header div.header-left div.hotel-branding div.logo-title-row img.hotel-chatbot-logo {
+    display: inline-block !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 4px !important;
+    object-fit: contain !important;
+    margin-right: 8px !important;
+    margin-left: 0 !important;
+    vertical-align: middle !important;
+    flex-shrink: 0 !important;
+    order: 1 !important;
+}
+
+/* FORCER LE TITRE À ÊTRE INLINE ET À DROITE DU LOGO */
+html body div.chatbot-container div.chatbot-header div.header-left div.hotel-branding div.logo-title-row .hotel-name,
+html body div.chatbot-container div.chatbot-header div.header-left div.hotel-branding div.logo-title-row span.hotel-name {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    order: 2 !important;
+}
+
+html body .chatbot-container .chatbot-header .hotel-branding .logo-title-row .hotel-chatbot-logo {
+    width: 20px !important;
+    height: 20px !important;
+    margin-right: 8px !important;
+    margin-left: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    flex-shrink: 0 !important;
+    order: 1 !important;
+}
+
+html body .chatbot-container .chatbot-header .hotel-branding .logo-title-row .hotel-name {
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin: 0 !important;
+    order: 2 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Container pour titre + logo sur la même ligne */
+.title-with-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* LAYOUT CENTRÉ : LOGO + TITRE + STATUS SUR UNE LIGNE */
+html body .chatbot-container .chatbot-header .header-left .hotel-branding {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+/* Groupe logo + titre */
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+}
+
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .hotel-chatbot-logo {
+    order: 1 !important;
+    margin-right: 8px !important;
+    margin-bottom: 0 !important;
+}
+
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .hotel-name {
+    order: 2 !important;
+    margin-left: 0 !important;
+}
+
+/* Logo du chatbot - Taille fixe 20px - Positionné à gauche du titre */
+.hotel-chatbot-logo {
+    flex-shrink: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 4px !important;
+    object-fit: cover !important;
+    margin-right: 8px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    order: 1 !important;
+}
+
+.hotel-chatbot-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Container du texte de branding - FORCER LAYOUT HORIZONTAL LOGO+TITRE */
+.branding-text {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 4px;
+text-align: left;
+flex: 1;
+width: 100%;
+justify-content: flex-start;
+}
+
+.logo-title-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin-bottom: 2px !important;
+    width: fit-content !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+}
+
+.hotel-title-container {
+display: flex;
+flex-direction: row;
+align-items: center;
+gap: 8px;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+/* Forcer l'affichage du statut - Spécificité maximale */
+html body .chatbot-container .chatbot-header .branding-text .status-line,
+html body .chatbot-container .chatbot-header .status-line,
+.chatbot-header .status-line {
+display: flex !important;
+align-items: center !important;
+justify-content: flex-start !important; /* aligner sous le titre à gauche */
+gap: 6px !important;
+margin-top: 0px !important;
+padding: 0 !important;
+margin-left: 36px !important; /* 24px logo + 6px gap + marge de sécurité */
+visibility: visible !important;
+opacity: 1 !important;
+background: transparent !important;
+border-radius: 0 !important;
+backdrop-filter: none !important;
+border: none !important;
+box-shadow: none !important;
+min-height: auto !important;
+width: auto !important;
+max-width: none !important;
+position: relative !important;
+z-index: 10 !important;
+}
+
+html body .chatbot-container .chatbot-header .branding-text .online-indicator,
+html body .chatbot-container .chatbot-header .online-indicator,
+.chatbot-header .online-indicator {
+width: 12px !important;
+height: 12px !important;
+background-color: #10b981 !important;
+border-radius: 50% !important;
+display: block !important;
+visibility: visible !important;
+opacity: 1 !important;
+animation: none !important;
+border: none !important;
+outline: none !important;
+box-shadow: none !important;
+flex-shrink: 0 !important;
+}
+
+html body .chatbot-container .chatbot-header .branding-text .status-text,
+html body .chatbot-container .chatbot-header .status-text,
+.chatbot-header .status-text {
+font-size: 12px !important;
+color: rgba(255, 255, 255, 1) !important;
+font-weight: 600 !important;
+display: inline-block !important;
+visibility: visible !important;
+opacity: 1 !important;
+text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+line-height: 1.2 !important;
+white-space: nowrap !important;
+}
+
+/* Nom de l'hôtel */
+.hotel-name {
+    font-weight: 600;
+    font-size: 16px;
+    color: inherit;
+    line-height: 1.2;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Rôle de l'assistant */
+.assistant-role {
+    font-size: 12px;
+    opacity: 0.9;
+    color: inherit;
+    line-height: 1;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 480px) {
+    .hotel-branding {
+        gap: 6px;
+    }
+    
+    .hotel-name {
+        font-size: 14px;
+    }
+    
+    .assistant-role {
+        font-size: 11px;
+    }
+    
+    .hotel-chatbot-logo {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+.notification-icon {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.notification-text strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.notification-text small {
+    opacity: 0.9;
+    line-height: 1.3;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .chatbot-container {
+        width: calc(100vw - 20px);
+        right: 10px;
+        bottom: 80px;
+        max-height: calc(100vh - 100px);
+    }
+    
+    .chatbot-floating-btn {
+        width: 56px;
+        height: 56px;
+        bottom: 16px;
+        right: 16px;
+    }
+    
+    .secondary-suggestions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .suggestion-text {
+        font-size: 10px;
+    }
+    
+    .consent-content {
+        padding: 16px;
+    }
+    
+    .welcome-message {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Styles pour l'indicateur ChatGPT */
+.chatgpt-thinking {
+    opacity: 0.8;
+}
+
+/* === OVERRIDES: FORCE PERFECT CENTERING OF USER INITIAL IN AVATAR === */
+html body .chatbot-container .message .message-avatar {
+    display: grid !important;
+    place-items: center !important;
+}
+html body .chatbot-container .message .message-avatar > * {
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+}
+html body .chatbot-container .message .message-avatar .avatar-initial {
+    display: block !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+    line-height: 1 !important;
+}
+
+.chatgpt-loader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.chatgpt-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.chatgpt-dots span {
+    width: 8px;
+    height: 8px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    animation: chatgpt-pulse 1.4s infinite ease-in-out;
+}
+
+.chatgpt-dots span:nth-child(1) { animation-delay: -0.32s; }
+.chatgpt-dots span:nth-child(2) { animation-delay: -0.16s; }
+.chatgpt-dots span:nth-child(3) { animation-delay: 0s; }
+
+@keyframes chatgpt-pulse {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.chatgpt-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* Styles pour les messages ChatGPT */
+.chatgpt-message {
+    border-left: 3px solid #10a37f;
+    background: linear-gradient(135deg, #f7f7f8 0%, #ffffff 100%);
+}
+
+.chatgpt-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #10a37f 0%, #1a7f64 100%);
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    margin-top: 5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Animation pour l'effet machine à écrire */
+.message-text {
+    position: relative;
+}
+
+.chatgpt-message .message-text::after {
+    content: '|';
+    animation: blink 1s infinite;
+    color: var(--primary-color);
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Amélioration de l'avatar pour ChatGPT */
+.chatgpt-message .avatar-gradient {
+    background: linear-gradient(135deg, #10a37f 0%, #1a7f64 100%);
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+}
+
+/* Styles responsives pour ChatGPT */
+@media (max-width: 768px) {
+    .chatgpt-loader {
+        gap: 8px;
+    }
+    
+    .chatgpt-text {
+        font-size: 12px;
+    }
+    
+    .chatgpt-badge {
+        font-size: 9px;
+        padding: 1px 4px;
+    }
+}
+
+/* CORRECTION FINALE - LOGO À CÔTÉ DU TITRE - PRIORITÉ ABSOLUE */
+.chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+.chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row .hotel-chatbot-logo {
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 4px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+    margin: 0 6px 0 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+.chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row .hotel-name {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: white !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+    white-space: nowrap !important;
+    line-height: 1.1 !important;
+}
+
+/* === FINAL OVERRIDE: Avatar initials must be WHITE everywhere === */
+html body .chatbot-container .message .message-avatar,
+html body .chatbot-container .message .message-avatar *,
+html body .chatbot-container .message .message-avatar::first-letter,
+html body .chatbot-floating-btn .avatar-container,
+html body .chatbot-floating-btn .avatar-container *,
+html body .chatbot-floating-btn .avatar-container::first-letter,
+html body .welcome-message .avatar-container,
+html body .welcome-message .avatar-container *,
+html body .welcome-message .avatar-container::first-letter {
+    color: #ffffff !important;
+    fill: #ffffff !important;  /* SVG letters */
+    stroke: #ffffff !important; /* SVG outlines */
+    -webkit-text-fill-color: #ffffff !important; /* Safari */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    font-weight: 700;
+}
+
+/* === CLIENT MESSAGE TEXT: force white for user messages only === */
+html body .chatbot-container .message.user .message-text,
+html body .chatbot-container .message.user .message-content,
+html body .chatbot-container .message.user .message-content *,
+html body .chatbot-container .message.user .message-bubble,
+html body .chatbot-container .message.user .message-bubble * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ===== ABSOLUTE FINAL OVERRIDES: keep logo next to title (no stacking) ===== */
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row > * {
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row > img,
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row > .hotel-chatbot-logo {
+    display: inline-block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 6px 0 0 !important;
+    object-fit: contain !important;
+    vertical-align: middle !important;
+}
+
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row > .hotel-name,
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row > span.hotel-name {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    line-height: 1.1 !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Ensure flex children can shrink text instead of forcing wrap */
+html body .chatbot-container .chatbot-header .header-left .hotel-branding,
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Parent-level no-wrap to stop stacking at container level */
+html body .chatbot-container .chatbot-header .header-left {
+    white-space: nowrap !important;
+    min-width: 0 !important;
+}
+
+/* Prevent internal wrapping and keep contents on one line while truncating if needed */
+html body .chatbot-container .chatbot-header .header-left .hotel-branding .logo-title-row {
+    overflow: hidden !important;
+    max-width: 100% !important;
+}

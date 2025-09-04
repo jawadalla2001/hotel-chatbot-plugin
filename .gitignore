@@ -1,0 +1,48 @@
+# WordPress
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/backup-db/
+
+# Plugin Development
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Sensitive Files
+debug-*.php
+test-*.php
+fix-*.php
+direct-save-test.php
+
+# Backup Files
+*-backup.js
+*-backup.php
+*-backup.css
+
+# IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node Modules (if using build tools)
+node_modules/
+package-lock.json
+
+# Compiled Assets
+*.min.js
+*.min.css
+
+# Environment Files
+.env
+.env.local
+.env.production
+
+# Duplicate Directories
+hotel-chatbot-plugin/
+
+# API Keys (security)
+api-keys.txt
+config-local.php
